@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>王者荣耀世界S2鱼类图鉴</title>
 <style>
 body{font-family:"Microsoft YaHei",sans-serif;background:#0f1923;color:#e8dcc7;padding:20px}
@@ -55,6 +56,40 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 .meta-chip.ver{text-decoration:none;color:#c7d6e6}
 .meta-chip.ver:hover{border-color:#7ec8e3;color:#fff}
 .meta-chip.ver b{color:#8fd3a8}
+/* ===== 设备自适应：≤820px 窄屏，或触屏设备且 ≤1024px（平板/手机横屏）时自动切换为移动端卡片布局 ===== */
+@media (max-width:820px), (pointer:coarse) and (max-width:1024px){
+  body{padding:12px 10px}
+  h1{font-size:19px;line-height:1.5;margin:6px 0 8px}
+  h2{font-size:15.5px;margin-top:24px}
+  h3{font-size:13.5px}
+  .meta{margin-bottom:14px}
+  .meta-src{font-size:11.5px;padding:0 6px;line-height:1.7}
+  .meta-bar{gap:6px;margin-top:10px}
+  .byline{font-size:13.5px;padding:4px 13px}
+  .byline b{font-size:14.5px}
+  .meta-chip{font-size:11.5px;padding:4px 10px}
+  /* 表格 → 纵向卡片 */
+  table,tbody,tr,td{display:block;width:100%}
+  table{margin:8px 0 14px}
+  thead{display:block;background:transparent;border:none}
+  thead tr{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;background:transparent;border:none}
+  thead th{display:none;width:auto!important}
+  thead th.filterable{display:inline-block;width:auto!important;white-space:nowrap;background:#1c2d42;border:1px solid #3a5a7a;border-radius:999px;padding:5px 12px;font-size:12px;position:relative}
+  tbody tr{background:#162230!important;border:1px solid #2a4058;border-radius:8px;margin:0 0 10px;overflow:hidden}
+  td{border:none!important;border-bottom:1px dashed #22364c!important;padding:6px 10px!important;width:auto!important;font-size:12.5px;line-height:1.8;white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+  td:last-child{border-bottom:none!important}
+  td::before{content:attr(data-label) "：";color:#7ec8e3;font-weight:bold;margin-right:2px;font-size:11.5px}
+  td:first-child{background:#1c2d42;border-bottom:1px solid #2a4058!important;font-weight:bold;color:#f0c05a}
+  td:first-child::before{display:block;color:#8fd3a8;margin-bottom:2px}
+  #t1 td:first-child{display:none}
+  #t4{table-layout:auto!important}
+  .filter-dropdown{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:78vw;min-width:0;max-height:60vh;z-index:1000;text-align:left;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.75)}
+  .filter-dropdown label{font-size:13px;padding:3px 0}
+  .principles{padding:8px 10px;font-size:12px;line-height:1.85}
+  .principles ul{margin-left:16px}
+  .note{padding:12px;font-size:12px;line-height:1.85}
+  .subtle{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -735,6 +770,37 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   tick();
   setInterval(tick,1000);
+})();
+</script>
+<script>
+/* 设备自适应：为移动端卡片布局写入列名（data-label），并按视口/指针类型标记当前视图 */
+(function(){
+  function labelTables(){
+    var tables=document.querySelectorAll('table');
+    for(var ti=0;ti<tables.length;ti++){
+      var tb=tables[ti];
+      var ths=tb.querySelectorAll('thead th');
+      if(!ths.length) continue;
+      var rows=tb.querySelectorAll('tbody tr');
+      for(var ri=0;ri<rows.length;ri++){
+        var cells=rows[ri].children;
+        for(var ci=0;ci<cells.length&&ci<ths.length;ci++){
+          if(cells[ci].tagName==='TD'&&!cells[ci].hasAttribute('data-label')){
+            cells[ci].setAttribute('data-label',ths[ci].textContent.replace(/\s+/g,' ').trim());
+          }
+        }
+      }
+    }
+  }
+  var mq=window.matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1024px)');
+  function mark(){
+    document.documentElement.setAttribute('data-view',mq.matches?'mobile':'pc');
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){labelTables();mark();});
+  }else{labelTables();mark();}
+  if(mq.addEventListener){mq.addEventListener('change',mark);}
+  else if(mq.addListener){mq.addListener(mark);}
 })();
 </script>
 </body>
