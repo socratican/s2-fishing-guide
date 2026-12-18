@@ -2,7 +2,6 @@
 
 > 一个纯静态、零依赖的单页攻略站，收录 S2 版本 22 个钓场、77 种鱼类的获取方式、品质分布，以及基于 **6+2 增益** 的 30–60 天长期培养方案。
 
-- **在线站点（GitHub Pages）**：部署后访问 `https://<你的GitHub用户名>.github.io/s2-fishing-guide/`
 - **攻略作者**：Socra
 - **当前版本**：V3.0（[index.html](index.html)）
 - **历史版本**：V2.0（[v2.html](v2.html)）
