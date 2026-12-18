@@ -104,6 +104,7 @@ s2-fishing-guide/
 ├─ README.md                   # 本说明
 ├─ LICENSE                     # MIT 许可证
 ├─ .nojekyll                   # 关闭 Jekyll 处理，原样发布静态文件
+├─ .gitattributes              # 统一 LF 换行符
 ├─ .gitignore
 └─ .github/
    └─ workflows/
