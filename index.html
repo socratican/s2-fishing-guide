@@ -23,7 +23,7 @@ tr:nth-child(even){background:#162230}
 .filter-dropdown .select-all{font-weight:bold;border-bottom:1px solid #3a5a7a;padding-bottom:5px;margin-bottom:5px}
 .filter-active{background:#2a4a6a !important}
 /* 表B/表C 单元格换行显示 */
-#t2 td,#t3 td,#t4 td,#t5 td,#t6 td,#t7 td,#t8 td{white-space:normal;word-break:break-word;line-height:1.75}
+#t2 td,#t3 td,#t4 td,#t5 td,#t6 td,#t7 td,#t8 td,#t9 td{white-space:normal;word-break:break-word;line-height:1.75}
 /* 方案原则说明块 */
 .principles{background:#1a2a3a;border-left:3px solid #7ec8e3;padding:10px 14px;border-radius:6px;font-size:12.5px;line-height:1.9;margin:8px 0 10px}
 .principles ul{margin:4px 0 0 18px;padding:0}
@@ -39,11 +39,24 @@ tr:nth-child(even){background:#162230}
 .best{color:#5dbe8a;font-weight:bold}
 .warn{color:#e8a05a}
 h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
+#t2{table-layout:fixed}
+#t2 th:nth-child(1),#t2 td:nth-child(1){width:7%}   /* 体型 */
+#t2 th:nth-child(2),#t2 td:nth-child(2){width:6%}   /* 种类数 */
+#t2 th:nth-child(3),#t2 td:nth-child(3){width:47%}  /* 已确认鱼种 */
+#t2 th:nth-child(4),#t2 td:nth-child(4){width:12%}  /* 获取方式 */
+#t2 th:nth-child(5),#t2 td:nth-child(5){width:28%}  /* 横公鱼混种 */
 #t4{table-layout:fixed}
 #t4 th:nth-child(1),#t4 td:nth-child(1){width:6%}   /* 品质 */
-#t4 th:nth-child(2),#t4 td:nth-child(2){width:5%}   /* 数量 */
-#t4 th:nth-child(3),#t4 td:nth-child(3){width:45%}  /* 包含鱼种 */
-#t4 th:nth-child(4),#t4 td:nth-child(4){width:44%}  /* 定位与使用建议 */
+#t4 th:nth-child(2),#t4 td:nth-child(2){width:7%}   /* 数量 */
+#t4 th:nth-child(3),#t4 td:nth-child(3){width:44%}  /* 包含鱼种 */
+#t4 th:nth-child(4),#t4 td:nth-child(4){width:43%}  /* 定位与使用建议 */
+/* 表F 横公鱼混种档案 */
+#t9{table-layout:fixed}
+#t9 th:nth-child(1),#t9 td:nth-child(1){width:13%}  /* 名称 */
+#t9 th:nth-child(2),#t9 td:nth-child(2){width:25%}  /* 亲本/来源 */
+#t9 th:nth-child(3),#t9 td:nth-child(3){width:11%}  /* 混种类型 */
+#t9 th:nth-child(4),#t9 td:nth-child(4){width:11%}  /* 确认度 */
+#t9 th:nth-child(5),#t9 td:nth-child(5){width:40%}  /* 说明与方案影响 */
 /* 标题区：作者署名与时间信息 */
 .meta{text-align:center;margin:8px auto 20px;max-width:980px;line-height:1.9}
 .meta-src{display:block;color:#9fb3c8;font-size:12.5px}
@@ -56,6 +69,14 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 .meta-chip.ver{text-decoration:none;color:#c7d6e6}
 .meta-chip.ver:hover{border-color:#7ec8e3;color:#fff}
 .meta-chip.ver b{color:#8fd3a8}
+/* 页签切换 */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:sticky;top:0;z-index:60;background:rgba(15,25,35,.94);padding:10px 6px;margin:4px 0 10px;border-bottom:1px solid #22364c;backdrop-filter:blur(4px)}
+.tab-btn{font-family:inherit;font-size:13.5px;font-weight:bold;color:#c7d6e6;background:#162230;border:1px solid #2e4a66;border-radius:999px;padding:7px 18px;cursor:pointer;line-height:1.5}
+.tab-btn:hover{border-color:#7ec8e3;color:#fff}
+.tab-btn.active{background:linear-gradient(135deg,#4a3a12,#6b5220);color:#ffe08a;border-color:#c9a24a;box-shadow:0 0 10px rgba(240,192,90,.3)}
+.tab-btn small{font-weight:normal;opacity:.85;font-size:11px;margin-left:4px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
 /* ===== 设备自适应：≤820px 窄屏，或触屏设备且 ≤1024px（平板/手机横屏）时自动切换为移动端卡片布局 ===== */
 @media (max-width:820px), (pointer:coarse) and (max-width:1024px){
   body{padding:12px 10px}
@@ -68,6 +89,9 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
   .byline{font-size:13.5px;padding:4px 13px}
   .byline b{font-size:14.5px}
   .meta-chip{font-size:11.5px;padding:4px 10px}
+  .tabs{gap:6px;padding:8px 2px;margin:0 0 8px}
+  .tab-btn{font-size:12.5px;padding:6px 12px}
+  .tab-btn small{display:none}
   /* 表格 → 纵向卡片 */
   table,tbody,tr,td{display:block;width:100%}
   table{margin:8px 0 14px}
@@ -82,7 +106,8 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
   td:first-child{background:#1c2d42;border-bottom:1px solid #2a4058!important;font-weight:bold;color:#f0c05a}
   td:first-child::before{display:block;color:#8fd3a8;margin-bottom:2px}
   #t1 td:first-child{display:none}
-  #t4{table-layout:auto!important}
+  td.dash{display:none}
+  #t4,#t9{table-layout:auto!important}
   .filter-dropdown{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:78vw;min-width:0;max-height:60vh;z-index:1000;text-align:left;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.75)}
   .filter-dropdown label{font-size:13px;padding:3px 0}
   .principles{padding:8px 10px;font-size:12px;line-height:1.85}
@@ -90,6 +115,7 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
   .note{padding:12px;font-size:12px;line-height:1.85}
   .subtle{font-size:12px}
 }
+table,h2,h3{scroll-margin-top:70px}
 </style>
 </head>
 <body>
@@ -98,11 +124,18 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
   <span class="meta-src">数据来源：游戏内钓场手册 + Socra实测 | 总计77种（小型26/中型26/大型15/特大10），其中29种需融合</span>
   <div class="meta-bar">
     <span class="byline">📖 本攻略 by <b>Socra</b></span>
-    <span class="meta-chip">📌 攻略更新：<b>2026-12-18 16:09:05</b></span>
+    <span class="meta-chip">📌 攻略更新：<b>2026-12-20 10:55:17</b></span>
     <span class="meta-chip clock">🕒 当前时间：<b id="liveClock">--</b></span>
     <a class="meta-chip ver" href="v2.html">🗂 旧版：<b>V2.0</b></a>
   </div>
 </div>
+
+<nav class="tabs" role="tablist" aria-label="页面切换">
+  <button type="button" class="tab-btn active" id="btnTab1" role="tab" aria-selected="true" aria-controls="tab1" data-tab="tab1">📚 图鉴与品质<small>表A–D</small></button>
+  <button type="button" class="tab-btn" id="btnTab2" role="tab" aria-selected="false" aria-controls="tab2" data-tab="tab2">🧬 培养方案 · 混种档案<small>表E–F</small></button>
+</nav>
+
+<div class="tab-panel active" id="tab1" role="tabpanel" aria-labelledby="btnTab1">
 
 <h2>表A：22个钓场 → 可钓鱼种速查（区域按组）</h2>
 <table id="t1">
@@ -135,10 +168,10 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 </tbody>
 </table>
 
-<h2>表B：按体型分类（含野生/融合标注）</h2>
+<h2>表B：按体型分类（含野生/融合/横公鱼混种标注）</h2>
 <table id="t2">
 <thead>
-<tr><th class="filterable" data-col="0">体型</th><th>种类数</th><th>已确认鱼种</th><th>获取方式</th></tr>
+<tr><th class="filterable" data-col="0">体型</th><th>种类数</th><th>已确认鱼种</th><th>获取方式</th><th>横公鱼混种（新增）</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -154,6 +187,7 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 <span class="grp">变异</span>：不同斗鱼=1、不同神仙鱼(灵鱼)=1、石斑鱼+斗鱼=1、神仙鱼(灵鱼)+斗鱼=1、横公鱼+斗鱼=1
 </td>
 <td>野外钓取为主</td>
+<td class="dash">—</td>
 </tr>
 <tr>
 <td class="tag-m">中型</td>
@@ -166,16 +200,23 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 <span class="grp">变异</span>：不同石斑鱼=1、不同七彩雷龙=1、七彩雷龙+斗鱼=1、七彩雷龙+石斑鱼=1、神仙鱼(灵鱼)+石斑鱼=1、神仙鱼(灵鱼)+七彩雷龙=1、横公鱼+七彩雷龙=1
 </td>
 <td>野外钓取为主<br>部分需融合</td>
+<td class="dash">—</td>
 </tr>
 <tr>
 <td class="tag-l">大型</td>
 <td>15</td>
 <td>
 <span class="grp">龙鱼</span>：听灵龙鱼、褐斑龙鱼、锦葵龙鱼、靛蓝龙鱼、鎏金龙鱼<br>
-<span class="grp">横公鱼</span>：猊齿横公鱼<br>
+<span class="grp">横公鱼</span>：猊齿横公鱼（野生原种；混种见右列）<br>
 <span class="grp">变异</span>：不同龙鱼=1、不同横公鱼=1、龙鱼+斗鱼=1、石斑鱼+龙鱼=1、龙鱼+七彩雷龙鱼=1、神仙鱼(灵鱼)+龙鱼=1、石斑鱼+横公鱼=1、神仙鱼(灵鱼)+横公鱼=1、龙鱼+横公鱼=1
 </td>
 <td>野外钓取为主<br>部分需融合</td>
+<td>
+<span class="grp">原色混种</span>：<b>神仙横公鱼</b>（神仙鱼(灵鱼)+横公鱼，已确认）<br>
+<span class="grp">非原色混种</span>：<b>金猊横公鱼</b>（疑似 金银灵鱼+猊齿横公鱼，待验证）<br>
+<span class="grp">来源待考</span>：<b>虹霓横公鱼</b><br>
+<span class="subtle">详见 tab2 · 表F</span>
+</td>
 </tr>
 <tr>
 <td class="tag-xl">特大型</td>
@@ -185,6 +226,7 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 <span class="grp">变异</span>：不同白鳇=1、不同黑鳇=1、鳇鱼+斗鱼=1、鳇鱼+石斑鱼=1、鳇鱼+七彩雷龙鱼=1、神仙鱼(灵鱼)+鳇鱼=1、鳇鱼+横公鱼=1、龙鱼+鳇鱼=1
 </td>
 <td>白/黑鳇：周六日20–22点钓场限量<br>其余9种基本为融合产出</td>
+<td class="dash">—</td>
 </tr>
 </tbody>
 </table>
@@ -304,7 +346,7 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 <tr>
 <td>横公鱼</td>
 <td>1</td>
-<td><span class="q q-purple">紫 1</span>猊齿横公鱼</td>
+<td><span class="q q-purple">紫 1</span>：猊齿横公鱼（野生；混种神仙横公鱼/金猊横公鱼/虹霓横公鱼见 tab2 表F）</td>
 <td><span class="grp">姑射山</span>：论剑台</td>
 </tr>
 <tr>
@@ -317,7 +359,8 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 </table>
 
 <h2>表D：按品质分类（金 / 紫 / 蓝）</h2>
-<p class="subtle">品质口径：金色仅遮天白鳇、蔽日黑鳇；蓝色见下方名单；其余均归紫色。表C野生49种中：金2 / 蓝19 / 紫28；另29条融合变异按“其余均为紫色”口径归紫（具体名称与归属以游戏内图谱/渔获预览为准）。</p>
+<p class="subtle"><b>品质口径：</b>野生鱼中金色仅遮天白鳇、蔽日黑鳇，蓝色见下方名单，其余归紫色。<b>融合变异（29）按亲本品质估计：有金色鱼（鳇鱼）参与的 8 条估为金色，由紫色鱼参与的 21 条估为紫色</b>；具体名称与最终品质以游戏内图谱/渔获预览为准。</p>
+<p class="subtle"><b>计数：</b>表C野生49种中 金2 / 蓝19 / 紫28（野生紫含寒霜鱼1种，表B的77种统计未含寒霜鱼）；计入融合变异估计后表D为 <b>金10（2+8） / 紫49（28+21） / 蓝19</b>。</p>
 <table id="t4">
 <thead>
 <tr><th class="filterable" data-col="0">品质</th><th>数量</th><th>包含鱼种（按种类分行）</th><th>定位与使用建议</th></tr>
@@ -325,12 +368,17 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 <tbody>
 <tr>
 <td><span class="q q-gold">金色</span></td>
-<td>2</td>
-<td><span class="grp">鳇鱼</span>：遮天白鳇、蔽日黑鳇</td>
+<td>野生 2<br>+ 变异 8<br>= 10</td>
 <td>
-周六日20–22点限量，成本最高。<br>
+<span class="grp">野生（2）</span>：遮天白鳇、蔽日黑鳇<br>
+<span class="grp">融合变异 · 估金（8）</span>：含金色鳇鱼参与的 8 条规则产出（名称以渔获预览为准）：<br>
+不同白鳇、不同黑鳇、鳇鱼+斗鱼、鳇鱼+石斑鱼、鳇鱼+七彩雷龙鱼、神仙鱼(灵鱼)+鳇鱼、鳇鱼+横公鱼、龙鱼+鳇鱼
+</td>
+<td>
+野生个体周六日20–22点限量，成本最高。<br>
 • <b>6+2金位</b>：同种金鳇×2（2白鳇 或 2黑鳇）。<br>
-• <b>用途</b>：只给鳇系配方，不当普通增幅材料。<br>
+• <b>变异估金</b>：鳇鱼系 8 条融合变异按金色估计；实际品质以渔获预览为准。<br>
+• <b>用途</b>：鳇系配方与变异引种；不当普通增幅材料。<br>
 • <b>耐久</b>：本页暂按每条6次计（与紫同）。<br>
 • <b>风险</b>：若实测仅1次，则“不同白/黑鳇”需另备1白+1黑。
 </td>
@@ -356,7 +404,7 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 </tr>
 <tr>
 <td><span class="q q-purple">紫色</span></td>
-<td>野生 28<br>+ 变异 29</td>
+<td>野生 28<br>+ 变异 21<br>= 49</td>
 <td>
 <span class="grp">野生紫（28）</span><br>
 灵鱼（8）：潮波灵鱼、黎浪灵鱼、金银灵鱼、碧玺灵鱼、梦溪灵鱼、辉彤灵鱼、翩若灵鱼、愈心灵鱼<br>
@@ -366,12 +414,13 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 石斑鱼（4）：绀珠石斑鱼、堇华石斑鱼、遨梦石斑鱼、荧裳石斑鱼<br>
 横公鱼（1）：猊齿横公鱼<br>
 寒霜鱼（1）：寒霜鱼<br>
-<span class="grp">融合变异（29）</span>：题面29条规则产出，按“其余均为紫色”口径归紫；名称以渔获预览为准。
+<span class="grp">融合变异 · 估紫（21）</span>：由纯紫色鱼参与的 21 条规则产出（不含鳇鱼的跨族 15 对 + 不同斗/灵/斑/雷/龙/横 6 条）；名称以渔获预览为准。
 </td>
 <td>
 <b>每条可培养6次，可跨炉复用</b>，是解锁与量产的双重主力。<br>
 • <b>6+2配方</b>：6条紫（同培育分支，可混鱼种）+2条紫（同分支）。<br>
 • <b>金位变体</b>：2条紫位可换2条同种金鳇（规则2）。<br>
+• <b>变异估紫</b>：21 条纯紫配方产出的融合鱼按紫色估计；若实测为其他品质，以游戏内为准。<br>
 • <b>组队用法</b>：8条成组连跑6炉（3天），用满6次后整组淘汰。<br>
 • <b>注意</b>：蓝鱼不能充6+2的紫位。
 </td>
@@ -379,18 +428,22 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 </tbody>
 </table>
 
+</div><!-- /#tab1 -->
+
+<div class="tab-panel" id="tab2" role="tabpanel" aria-labelledby="btnTab2">
+
 <h2>表E：30–60天长期培养方案（12h/炉 · 以6+2为主线）</h2>
 <div class="principles">
 <div class="lead">设计原则（长线版，摒弃速成）</div>
 <ul>
 <li><b>时间口径</b>：12h/炉 → 每天2炉；每组8条亲本连跑6炉＝3天，8条鱼各上炉6次后整组淘汰（紫色、金色均按6次）。30天＝10组（60炉）；60天＝20组（120炉）。</li>
 <li><b>以6+2为主</b>：每组固定“6条紫（主分支）+2条紫/金（副分支）”，每炉同时获得：主分支生长+30%、副分支生长+5%（合计+35%，单炉上限）、变异+5%、融合+5%。融合鱼在产出同炉吃到最高生长增益，才更容易长够重“变大”。</li>
-<li><b>覆盖逻辑</b>：一组6+2可同时覆盖“不同主分支、不同副分支、主+副配对”最多3条规则；跨族21对至少需要21个组型，因此在60天20组内仅保留3个例外组（第17组补对、第18/19组白/黑鳇特化），其余17组均为纯6+2。</li>
+<li><b>覆盖逻辑</b>：一组6+2可同时覆盖“不同主分支、不同副分支、主+副配对”最多3条规则；跨族21对至少需要21个组型，因此在60天20组内仅保留3个偏置组（第17组补对、第18/19组白/黑鳇特化），其余17组均为纯6+2；按新品质口径（鳇系变异估金），第18/19组为“6紫+2金同分支”，可重新满足6+2，以游戏内预览为准。</li>
 <li><b>选材与耐久</b>：紫鱼可复用6次＝主力资产；蓝鱼只培养1次，仅用于前期开图鉴或单炉补位，不进主线；金鳇暂按6次计，只用于鳇系引种，需提前按周末限量囤货。</li>
 <li><b>前期少走弯路</b>：公开攻略演示的“6条龙鱼+2条蔽日黑鳇”已验证可点亮龙鱼培育、黑鳇鱼培育与6+2；前期（约前7天）先开图鉴与养殖箱位，蓝色鱼一次性开图鉴，随后主线直接进入6+2组循环。</li>
 </ul>
 </div>
-<p class="subtle"><b>读表约定：</b>① “6紫”示例均按同分支混≥2种、凑满6条；“2副”按同分支2条（金位为同种金鳇×2）。② 表中“第X天/炉次”按单炉连续运行计；若多养殖箱并行，组序不变，日历天数按并行数压缩。③ 每组6炉配置不变，只按组轮换，便于整组用满6次后同步淘汰。</p>
+<p class="subtle"><b>读表约定：</b>① “6紫”示例均按同分支混≥2种、凑满6条；“2副”按同分支2条（金位为同种金鳇×2）。② 表中“第X天/炉次”按单炉连续运行计；若多养殖箱并行，组序不变，日历天数按并行数压缩。③ “新横/新横公鱼”为横公鱼混种统称（神仙横公鱼、金猊横公鱼、虹霓横公鱼，详见文末表F），混种按紫鱼估（紫+紫）。④ 每组6炉配置不变，只按组轮换，便于整组用满6次后同步淘汰。</p>
 
 <h3>表E-1A：30天方案（第1–10组 / 60炉，前30天）</h3>
 <table id="t5">
@@ -547,34 +600,34 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 <tr>
 <td><b>组18</b><br>第52–54天<br>炉103–108</td>
 <td>鳇白特化组<br>主：石斑鱼<br>（非6+2）</td>
-<td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>1金白鳇：遮天白鳇（新个体）<br>1紫白鳇：新白鳇（组17产）</td>
-<td>石斑鱼+30%<br>白鳇2：+5%（若按白鳇分支计）<br>混合品质，不触发6+2</td>
+<td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>1金白鳇：遮天白鳇（新个体）<br>1金白鳇（估）：新白鳇（组17产）</td>
+<td>石斑鱼+30%<br>白鳇2：+5%<br>双金同白鳇分支：按分支口径可触发6+2（变异/融合+5%），以游戏内为准</td>
 <td>石斑鱼+鳇鱼<br>不同白鳇</td>
-<td>白鳇“不同”专项；若不需要图鉴可改2同种金白鳇吃6+2</td>
+<td>白鳇“不同”专项；两条均为金（一条野生+一条变异估金），6+2 以游戏内预览为准</td>
 </tr>
 <tr>
 <td><b>组19</b><br>第55–57天<br>炉109–114</td>
 <td>鳇黑特化组<br>主：七彩雷龙<br>（非6+2）</td>
-<td>6紫雷：枯荣×2、沧驳×2、清水、除噩<br>1金黑鳇：蔽日黑鳇（新个体）<br>1紫黑鳇：新黑鳇（组1产）</td>
-<td>雷龙+30%<br>黑鳇2：+5%（若按黑鳇分支计）<br>混合品质，不触发6+2</td>
+<td>6紫雷：枯荣×2、沧驳×2、清水、除噩<br>1金黑鳇：蔽日黑鳇（新个体）<br>1金黑鳇（估）：新黑鳇（组1产）</td>
+<td>雷龙+30%<br>黑鳇2：+5%<br>双金同黑鳇分支：按分支口径可触发6+2（变异/融合+5%），以游戏内为准</td>
 <td>七彩雷龙+鳇鱼<br>不同黑鳇</td>
-<td>黑鳇“不同”专项；若不需要图鉴可改2同种金黑鳇吃6+2</td>
+<td>黑鳇“不同”专项；两条均为金（一条野生+一条变异估金），6+2 以游戏内预览为准</td>
 </tr>
 <tr>
 <td><b>组20</b><br>第58–60天<br>炉115–120</td>
-<td>主：横公鱼<br>副：黑鳇（紫变异）<br><span class="best">6+2</span></td>
-<td>6紫横：猊齿×3、新横×3<br>2紫鳇：新黑鳇×2（组1/19产；不足时用同种金鳇×2）</td>
+<td>主：横公鱼<br>副：黑鳇（变异·估金）<br><span class="best">6+2</span></td>
+<td>6紫横：猊齿×3、新横×3<br>2金鳇（估）：新黑鳇×2（组1/19产；不足时用蔽日黑鳇×2）</td>
 <td>横公鱼+30%<br>黑鳇+5%<br>变异+5%<br>融合+5%</td>
 <td>横公鱼+鳇鱼</td>
 <td>收尾横鳇；主位混合野+变异横公鱼</td>
 </tr>
 </tbody>
 </table>
-<p class="subtle"><b>60天结算（组1–20）：</b>20组×6炉=120炉；覆盖全部21个跨族配对与8条“不同”规则（白/黑鳇“不同”由组18/19特化组完成）。17组纯6+2 + 3组例外（组17补对、组18/19白黑鳇特化）。亲本总消耗：20组×8条=<b>160条</b>（紫155 + 金5），每条用满6次即淘汰；金5条＝黑鳇3、白鳇2（组1两黑、组17/18两白、组19一黑），需按周末20–22点限量提前跨周囤货。若多养殖箱并行，总组数/鱼数不变，日历天数相应缩短。</p>
+<p class="subtle"><b>60天结算（组1–20）：</b>20组×6炉=120炉；覆盖全部21个跨族配对与8条“不同”规则（白/黑鳇“不同”由组18/19特化组完成）。17组纯6+2 + 3组偏置组（组17补对、组18/19白黑鳇特化；按新口径组18/19可重新满足6+2）。亲本总消耗：20组×8条=<b>160条</b>（紫155 + 金5），每条用满6次即淘汰；金5条＝黑鳇3、白鳇2（组1两黑、组17/18两白、组19一黑），需按周末20–22点限量提前跨周囤货。若多养殖箱并行，总组数/鱼数不变，日历天数相应缩短。</p>
 
 
 <h3>表E-2：6+2 组型规格与选型（表E-1每组配置的构造规则）</h3>
-<p class="subtle"><b>定位：</b>E-1中每一组都按本表组型构造。单炉：6条紫主分支 <b>+30%生长</b>，2条紫/金副分支 <b>+5%生长</b>（合计 <b>+35%，单炉上限</b>）；同时满足“6条紫色同品种+2条紫色/金色同品种”，获得 <b>变异+5%、融合+5%</b>。一组8条连跑6炉＝3天，每条恰好用满6次后整组淘汰；主分支按当组希望“养重/变大”的鱼种选。<br><b>例外原则：</b>只有白/黑鳇“不同”与冲鳇系配对的组需牺牲6+2（混品质或6+1+1）；其余时间一律优先纯6+2，既保生长上限，也保概率上限。</p>
+<p class="subtle"><b>定位：</b>E-1中每一组都按本表组型构造。单炉：6条紫主分支 <b>+30%生长</b>，2条紫/金副分支 <b>+5%生长</b>（合计 <b>+35%，单炉上限</b>）；同时满足“6条紫色同品种+2条紫色/金色同品种”，获得 <b>变异+5%、融合+5%</b>。一组8条连跑6炉＝3天，每条恰好用满6次后整组淘汰；主分支按当组希望“养重/变大”的鱼种选。<br><b>偏置组原则：</b>第17组为补对刻意用 6+1+1（不满足6+2）；第18/19组在新品质口径下为“6紫+2金同分支”，可按6+2计（以游戏内预览为准）；其余时间一律优先纯6+2，既保生长上限，也保概率上限。</p>
 <table id="t6">
 <thead>
 <tr><th>模板</th><th>8条配置</th><th>激活增益</th><th>可触发规则（吃+5%变异/+5%融合加成）</th><th>成本与适用</th></tr>
@@ -610,7 +663,7 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 </tr>
 </tbody>
 </table>
-<p class="subtle"><b>组型与规则要点：</b>① 生长档位为阈值跃升（2→4→6分别+5%/+15%/+30%），6+2是唯一能同时拿满主分支+30%、副分支+5%与变异/融合各+5%的组型；4条档对比2+2只多5%，不单列。② 6+2的“2”必须是同培育分支的2条紫（可混鱼种），或2条同种金鳇；蓝鱼1次即耗且不能充紫位。③ 每组6炉配置不变，用满6次后整组同步淘汰；30天10组、60天20组均按此卡点。④ “同品种”口径按游戏内培育分支计（公开演示“6龙+2黑鳇”即跨鱼种龙鱼混搭）；若实测按具体鱼种，以培育界面高亮为准，届时把6条改成同一鱼种重复，仅保留对应跨分支规则。⑤ 表E-1的组17–19是刻意保留的3个例外组：组17用6+1+1补2对鳇系配对；组18/19用“野鳇+变异鳇”触发不同白/黑鳇，若只冲概率不补图鉴，可改回2条同种金鳇的纯6+2组。</p>
+<p class="subtle"><b>组型与规则要点：</b>① 生长档位为阈值跃升（2→4→6分别+5%/+15%/+30%），6+2是唯一能同时拿满主分支+30%、副分支+5%与变异/融合各+5%的组型；4条档对比2+2只多5%，不单列。② 6+2的“2”必须是同培育分支的2条紫（可混鱼种），或2条同种金鳇；蓝鱼1次即耗且不能充紫位。③ 每组6炉配置不变，用满6次后整组同步淘汰；30天10组、60天20组均按此卡点。④ “同品种”口径按游戏内培育分支计（公开演示“6龙+2黑鳇”即跨鱼种龙鱼混搭）；若实测按具体鱼种，以培育界面高亮为准，届时把6条改成同一鱼种重复，仅保留对应跨分支规则。⑤ 表E-1的组17–19是刻意保留的3个偏置组：组17用6+1+1补2对鳇系配对；组18/19用“野鳇+变异鳇（均估金）”触发不同白/黑鳇，按培育分支口径可同时满足6+2，以游戏内预览为准；若实测不触发，可改回2条同种野生金鳇的纯6+2组。</p>
 
 <h3>表E-3：品质 × 培养次数 × 方案角色</h3>
 <table id="t7">
@@ -639,21 +692,61 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 </tbody>
 </table>
 
+<h2>表F：横公鱼混种档案（新增）</h2>
+<p class="subtle"><b>定位：</b>横公鱼野生原种仅 <b>猊齿横公鱼</b> 1 种；混种用于“不同横公鱼”规则、灵+横等配对产出与 6+2 副位。下表只列已有明确名称的混种：<b>神仙横公鱼</b>配方已确认，<b>金猊横公鱼</b>为疑似配方（已标注“疑似”），<b>虹霓横公鱼</b>亲本待考，不作配方推断。</p>
+<table id="t9">
+<thead>
+<tr><th>名称</th><th>亲本 / 来源</th><th>混种类型</th><th>确认度</th><th>说明与方案影响</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>猊齿横公鱼</b><br><span class="q q-purple">紫</span></td>
+<td>野生：姑射山 · 论剑台</td>
+<td>野生原种</td>
+<td><span class="best">已确认</span></td>
+<td>表A/B/C 唯一野生横公鱼。同种多养不触发“不同横公鱼”，须与混种同炉；表E-1 组20 的 6紫横＝猊齿×3＋混种×3。</td>
+</tr>
+<tr>
+<td><b>神仙横公鱼</b><br><span class="q q-purple">紫（估）</span></td>
+<td><b>神仙鱼(灵鱼) + 横公鱼</b></td>
+<td>原色混种</td>
+<td><span class="best">已确认</span></td>
+<td>规则“神仙鱼(灵鱼)+横公鱼=1”的具名产出；任意灵鱼 + 猊齿即可，双亲均为紫 → 估紫。可作表E的“新横公鱼”，与猊齿同炉触发不同横公鱼。</td>
+</tr>
+<tr>
+<td><b>金猊横公鱼</b><br><span class="q q-purple">紫（估）</span></td>
+<td><b>疑似 金银灵鱼 + 猊齿横公鱼</b></td>
+<td>非原色混种</td>
+<td><span class="warn">疑似 · 待验证</span></td>
+<td>“金猊”与金银灵鱼配色/命名吻合，记为疑似配方；若成立，则“灵+横”用金银灵鱼专门产它。双亲仍为紫+紫 → 估紫；未验证前不据此改动表E流程。</td>
+</tr>
+<tr>
+<td><b>虹霓横公鱼</b><br><span class="q q-purple">紫（估）</span></td>
+<td><b>亲本待考</b>（现有信息未注明）</td>
+<td>混种（原色/非原色未明）</td>
+<td><span class="warn">名称已记录 · 来源待考</span></td>
+<td>不臆测配方；可作为横公鱼混种用于“不同横公鱼”、X+横配对与副位，待实测或官方图鉴补充亲本后再回填。</td>
+</tr>
+</tbody>
+</table>
+<p class="subtle"><b>口径与用法：</b>① 神仙横公鱼、金猊横公鱼、虹霓横公鱼任一均属“横公鱼混种”，与野生猊齿同炉即可触发“不同横公鱼”，也均可充当表E中的“新横/新横公鱼”。② 混种不新增规则条目，仍按 29 条规则中的“神仙鱼(灵鱼)+横公鱼”“不同横公鱼”“X+横公鱼”等结算。③ 品质：双亲均为紫色鱼 → 混种估紫（与表D“紫色鱼参与估紫”一致；金猊虽带“金”字，亲本仍为紫+紫）；最终以游戏内渔获预览为准。④ 金猊横公鱼配方为疑似、虹霓横公鱼亲本待考，验证后以实际配方为准。</p>
+
 <div class="note">
 🔀 <b>已知融合线索：</b><br>
 • 斗鱼系（嫣红+枫华+焕尾）→ 冰火斗鱼等异种变异<br>
 • 龙鱼系（听灵+褐斑+鎏金）同箱 → 激活“龙鱼培育”增益，提高变异/融合概率<br>
 • 白鳇+黑鳇 → 双色混种<br>
 • <b>公开演示/攻略参照</b>：养殖界面演示“6条龙鱼（鎏金/听灵/褐斑等混搭）+2条蔽日黑鳇”即可同时点亮龙鱼培育、黑鳇鱼培育与6+2；前期攻略建议前7天优先开图鉴/箱位，蓝鱼只做一次性开图鉴，不进本方案主线。<br>
+• <b>横公鱼混种（新增）</b>：<b>神仙横公鱼</b>＝神仙鱼(灵鱼)+横公鱼（原色混种，已确认）；<b>金猊横公鱼</b>＝疑似 金银灵鱼+猊齿横公鱼（非原色混种，待验证）；<b>虹霓横公鱼</b>亲本待考。详见本页下方表F，表B右列同步展示。<br>
 • 养殖箱6级解锁“变异融合增益”，共29条变异规则，具体鱼名以游戏内渔获预览/鱼类图谱为准<br><br>
 🎛️ <b>培育增益规则：</b><br>
 • <b>任一类鱼增益（2/4/6）</b>：同类鱼 2 条——生长效率+5%；4 条——生长效率+15%；6 条——生长效率+30%。<br>
 • <b>变异融合增益（6+2）</b>：<br>
 &nbsp;&nbsp;1）6条紫色同品种 + 2条紫色同品种：变异概率+5%，融合概率+5%；<br>
 &nbsp;&nbsp;2）6条紫色同品种 + 2条金色同品种：变异概率+5%，融合概率+5%。<br>
-• <b>金色</b>：遮天白鳇、蔽日黑鳇（2条金色须为同种×2：2白鳇 或 2黑鳇）。<br>
+• <b>金色</b>：遮天白鳇、蔽日黑鳇（2条金色须为同种×2：2白鳇 或 2黑鳇）；另 8 条鳇鱼系融合变异按金色估计。<br>
 • <b>蓝色</b>：鳅鱼：柳丝鳅；石斑鱼：翠鳞石斑鱼(S2)、红厚石斑鱼、披甲石斑鱼、阴阳石斑鱼、蓝玉石斑鱼；燕鱼：凌光燕鱼、云翔燕鱼、纺月燕鱼；鲫鱼：灵迅鲫、金风鲫、花石鲫；鲳鱼：香干剪子鱼、白昌剪子鱼；鲤鱼：红宝石鲤、幻幽鲤、柔粉鲤；小丑鱼：黄落花鱼、红泥花鱼。<br>
-• <b>其余均为紫色</b>（表C野生紫28种；29条融合变异产出按“其余均为紫色”口径记紫）。<br>
+• <b>其余均为紫色</b>：表C野生紫28种；<b>29条融合变异按亲本品质估计——有金色鱼（鳇鱼）参与的 8 条估为金色，紫色鱼参与的 21 条估为紫色</b>；名称与最终品质以游戏内渔获预览/图谱为准。<br>
 • <b>培养次数（耐久）</b>：<b>蓝色品质培养1次即消耗；紫色品质可培养6次；金色暂按6次计（与紫同）</b>。E-1每组8条连跑6炉=3天恰好用满，随后整组淘汰。<br>
 • <b>生长效率与“变大”</b>：融合鱼需在产出同一炉吃到足够生长效率才易长够重“变大”。单炉生长上限是6+2配置：主分支6条+30%、副分支2条+5%，合计+35%；该配置同时给变异+5%、融合+5%，所以“变大+冲概率”都走6+2量产炉。<br>
 • <b>口径说明：</b>“同品种”按游戏内培育分支计数（如6条任意紫色龙鱼即可点亮“龙鱼培育”与6+2，参考常见演示“6条龙鱼+2条黑鳇”）；若实测按具体鱼种计数，以培育界面“本次培育增益/渔获预览”高亮为准，届时把“6紫”改为同一紫色鱼种重复，只保留对应跨族配对规则。<br><br>
@@ -661,6 +754,8 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 🗺️ <b>表C获取方式：</b>均由表A各钓场可钓鱼种反查汇总，按区域分组列出；《》内鱼种为限量/特殊出现，已单独标注。<br>
 💡 <b>长期方案结论：</b>按12h/炉、每天2炉：<b>30天=10组（60炉）=80条亲本（紫78+金2）</b>，覆盖10个跨族配对与半数“不同”规则；<b>60天=20组（120炉）=160条亲本（紫155+金5）</b>，其中17组纯6+2、3组例外（补对/白黑鳇特化），覆盖21个跨族配对+8条“不同”规则共29条。全程以6+2为主：单炉生长+35%（主+30/副+5）且变异/融合各+5%；蓝鱼只做一次性图鉴/补位，金鳇仅作鳇系引种（白2黑3，周末限量提前囤）。
 </div>
+
+</div><!-- /#tab2 -->
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -801,6 +896,54 @@ document.addEventListener('DOMContentLoaded', function() {
   }else{labelTables();mark();}
   if(mq.addEventListener){mq.addEventListener('change',mark);}
   else if(mq.addListener){mq.addListener(mark);}
+})();
+</script>
+<script>
+/* 页签切换：主页面按钮切换“图鉴与品质 / 培养方案·混种档案”，支持 #tab1 / #tab2 直达 */
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('.tab-btn'));
+  var panels=[].slice.call(document.querySelectorAll('.tab-panel'));
+  if(!btns.length||!panels.length) return;
+  function activate(id,updateHash){
+    var target=document.getElementById(id);
+    if(!target||target.className.indexOf('tab-panel')<0) return false;
+    panels.forEach(function(p){p.classList.toggle('active',p.id===id);});
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-tab')===id;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+    });
+    if(updateHash&&history.replaceState){history.replaceState(null,'','#'+id);}
+    return true;
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-tab');
+      if(activate(id,true)){
+        try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}
+      }
+    });
+  });
+  function toTop(){
+    window.scrollTo(0,0);
+    setTimeout(function(){window.scrollTo(0,0);},0);
+    setTimeout(function(){window.scrollTo(0,0);},80);
+  }
+  function fromHash(){
+    var h=(location.hash||'').replace('#','');
+    if(!h) return;
+    if(h==='tab1'||h==='tab2'){activate(h,false);toTop();return;}
+    var el=document.getElementById(h);
+    if(el&&el.closest){
+      var p=el.closest('.tab-panel');
+      if(p&&activate(p.id,false)){setTimeout(function(){el.scrollIntoView();},80);}
+    }
+  }
+  fromHash();
+  window.addEventListener('hashchange',fromHash);
+  window.addEventListener('load',function(){
+    if(/^#tab[12]$/.test(location.hash)) toTop();
+  });
 })();
 </script>
 </body>
