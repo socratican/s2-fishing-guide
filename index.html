@@ -57,6 +57,22 @@ h3{color:#8fd3a8;margin:18px 0 6px;font-size:14px}
 #t9 th:nth-child(3),#t9 td:nth-child(3){width:19%}  /* 变种形态 */
 #t9 th:nth-child(4),#t9 td:nth-child(4){width:11%}  /* 确认度 */
 #t9 th:nth-child(5),#t9 td:nth-child(5){width:29%}  /* 说明与方案影响 */
+/* 表E-1A / E-1B 列宽（新增 已实现 / 产出 两列） */
+#t5,#t8{table-layout:fixed}
+#t5 th:nth-child(1),#t5 td:nth-child(1),#t8 th:nth-child(1),#t8 td:nth-child(1){width:10%}  /* 组次·天数 */
+#t5 th:nth-child(2),#t5 td:nth-child(2),#t8 th:nth-child(2),#t8 td:nth-child(2){width:10%}  /* 组型 */
+#t5 th:nth-child(3),#t5 td:nth-child(3),#t8 th:nth-child(3),#t8 td:nth-child(3){width:23%}  /* 配置 */
+#t5 th:nth-child(4),#t5 td:nth-child(4),#t8 th:nth-child(4),#t8 td:nth-child(4){width:12%}  /* 增益 */
+#t5 th:nth-child(5),#t5 td:nth-child(5),#t8 th:nth-child(5),#t8 td:nth-child(5){width:14%}  /* 覆盖规则 */
+#t5 th:nth-child(6),#t5 td:nth-child(6),#t8 th:nth-child(6),#t8 td:nth-child(6){width:5%}   /* 已实现 */
+#t5 th:nth-child(7),#t5 td:nth-child(7),#t8 th:nth-child(7),#t8 td:nth-child(7){width:12%}  /* 产出 */
+#t5 th:nth-child(8),#t5 td:nth-child(8),#t8 th:nth-child(8),#t8 td:nth-child(8){width:14%}  /* 说明与去向 */
+/* 进度追踪：已实现勾选 × 产出可填写（保存在本机浏览器） */
+td.done{text-align:center;cursor:pointer}
+td.done input{width:17px;height:17px;accent-color:#f0c05a;cursor:pointer;vertical-align:middle}
+td.out{cursor:text;color:#ffe08a}
+td.out:focus{outline:1px solid #7ec8e3;background:#12283c;border-radius:4px}
+td.out:empty::before{content:"点击填写";color:#567292;font-size:11.5px}
 /* 标题区：作者署名与时间信息 */
 .meta{text-align:center;margin:8px auto 20px;max-width:980px;line-height:1.9}
 .meta-src{display:block;color:#9fb3c8;font-size:12.5px}
@@ -119,12 +135,12 @@ table,h2,h3{scroll-margin-top:70px}
 </style>
 </head>
 <body>
-<h1>🐟 王者荣耀世界 S2 鱼类图鉴&养鱼攻略-V3.0</h1>
+<h1>🐟 王者荣耀世界 S2 鱼类图鉴&养鱼攻略-V3.1</h1>
 <div class="meta">
   <span class="meta-src">数据来源：游戏内钓场手册 + Socra实测 | 总计77种（小型26/中型26/大型15/特大10），其中29种需融合</span>
   <div class="meta-bar">
     <span class="byline">📖 本攻略 by <b>Socra</b></span>
-    <span class="meta-chip">📌 攻略更新：<b>2026-12-20 11:05:00</b></span>
+    <span class="meta-chip">📌 攻略更新：<b>2026-12-20 11:15:07</b></span>
     <span class="meta-chip clock">🕒 当前时间：<b id="liveClock">--</b></span>
     <a class="meta-chip ver" href="v2.html">🗂 旧版：<b>V2.0</b></a>
   </div>
@@ -442,20 +458,32 @@ table,h2,h3{scroll-margin-top:70px}
 <li><b>前期少走弯路</b>：公开攻略演示的“6条龙鱼+2条蔽日黑鳇”已验证可点亮龙鱼培育、黑鳇鱼培育与6+2；前期（约前7天）先开图鉴与养殖箱位，蓝色鱼一次性开图鉴，随后主线直接进入6+2组循环。</li>
 </ul>
 </div>
-<p class="subtle"><b>读表约定：</b>① “6紫”示例均按同分支混≥2种、凑满6条；“2副”按同分支2条（金位为同种金鳇×2）。② 表中“第X天/炉次”按单炉连续运行计；若多养殖箱并行，组序不变，日历天数按并行数压缩。③ “新横/新横公鱼”指规则“神仙鱼(灵鱼)+横公鱼=1”的唯一产出鱼种<b>神仙横公鱼</b>（虹霓、金猊为其彩色变种，属同一鱼种、不另计规则与鱼种数，详见表F）；按品质规则归紫。④ 每组6炉配置不变，只按组轮换，便于整组用满6次后同步淘汰。</p>
+<p class="subtle"><b>读表约定：</b>① “6紫”示例均按同分支混≥2种、凑满6条；“2副”按同分支2条（金位为同种金鳇×2）。② 表中“第X天/炉次”按单炉连续运行计；若多养殖箱并行，组序不变，日历天数按并行数压缩。③ “新横/新横公鱼”指规则“神仙鱼(灵鱼)+横公鱼=1”的唯一产出鱼种<b>神仙横公鱼</b>（虹霓、金猊为其彩色变种，属同一鱼种、不另计规则与鱼种数，详见表F）；按品质规则归紫。④ 每组6炉配置不变，只按组轮换，便于整组用满6次后同步淘汰。⑤ <b>已实现 / 产出</b> 两列为进度追踪：勾选“已实现”表示该组已跑通；点“产出”格可直接填写实际渔获，内容保存在本机浏览器（换设备/清缓存不保留）。首行“实测组”为已验证的 6紫灵（6种各1）＋猊齿横公鱼×2，先行验证且不占 30/60 天日历编号。</p>
 
-<h3>表E-1A：30天方案（第1–10组 / 60炉，前30天）</h3>
+<h3>表E-1A：30天方案（第1–10组 / 60炉，前30天）＋先行实测组</h3>
 <table id="t5">
 <thead>
-<tr><th>组次 · 天数（炉次）</th><th>主+副组型</th><th>8条亲本配置（6主+2副）</th><th>每炉激活增益</th><th>本组覆盖规则</th><th>产出与去向</th></tr>
+<tr><th>组次 · 天数（炉次）</th><th>主+副组型</th><th>8条亲本配置（6主+2副）</th><th>每炉激活增益</th><th>本组覆盖规则</th><th>已实现</th><th>产出</th><th>说明与去向</th></tr>
 </thead>
 <tbody>
+<tr>
+<td><b>实测组</b><br>先行验证<br>6炉（3天）</td>
+<td>主：灵鱼<br>副：横公鱼<br><span class="best">6+2</span></td>
+<td>6紫灵（6种各1）：愈心灵鱼、潮波灵鱼、黎浪灵鱼、金银灵鱼、辉彤灵鱼、翩若灵鱼<br>2紫横：猊齿横公鱼×2</td>
+<td>灵鱼+30%<br>横公鱼+5%<br>变异+5%<br>融合+5%</td>
+<td>不同灵鱼<br>神仙鱼(灵鱼)+横公鱼<br>不同横公鱼（神仙横公鱼与猊齿同池）</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-real" checked aria-label="实测组已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-real">神仙横公鱼、虹霓横公鱼、金猊横公鱼</td>
+<td>实测已实现：一组集齐神仙横公鱼的原色/彩色变种；产出的神仙横公鱼可作“新横”用于组10/11/14/16/20</td>
+</tr>
 <tr>
 <td><b>组1</b><br>第1–3天<br>炉1–6</td>
 <td>主：龙鱼<br>副：黑鳇（金）<br><span class="best">6+2</span></td>
 <td>6紫龙：听灵×2、褐斑×2、锦葵、靛蓝<br>2金：蔽日黑鳇×2</td>
 <td>龙鱼+30%<br>黑鳇+5%<br>变异+5%<br>融合+5%</td>
 <td>不同龙鱼<br>龙鱼+鳇鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r1" aria-label="组1 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r1">新黑鳇（蔽日黑鳇变异）</td>
 <td>公开演示组型；产新黑鳇，供组19/20</td>
 </tr>
 <tr>
@@ -464,6 +492,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫龙：听灵×2、褐斑×2、锦葵、靛蓝<br>2紫斗：嫣红、枫华</td>
 <td>龙鱼+30%<br>斗鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>不同斗鱼<br>龙鱼+斗鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r2" aria-label="组2 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r2">—</td>
 <td>重龙鱼量产；融合鱼享+35%生长</td>
 </tr>
 <tr>
@@ -472,6 +502,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫灵：潮波×2、黎浪×2、金银、碧玺<br>2紫斗：嫣红、枫华</td>
 <td>灵鱼+30%<br>斗鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>不同灵鱼<br>神仙鱼(灵鱼)+斗鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r3" aria-label="组3 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r3">—</td>
 <td>重灵鱼量产；补不同灵鱼</td>
 </tr>
 <tr>
@@ -480,6 +512,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫雷：枯荣×2、沧驳×2、清水、除噩<br>2紫斗：嫣红、枫华</td>
 <td>雷龙+30%<br>斗鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>不同七彩雷龙<br>七彩雷龙+斗鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r4" aria-label="组4 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r4">—</td>
 <td>重雷龙量产；补不同雷龙</td>
 </tr>
 <tr>
@@ -488,6 +522,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>2紫斗：嫣红、枫华</td>
 <td>石斑鱼+30%<br>斗鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>不同石斑鱼<br>石斑鱼+斗鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r5" aria-label="组5 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r5">—</td>
 <td>重石斑量产；只用紫斑，不用蓝斑</td>
 </tr>
 <tr>
@@ -496,6 +532,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫龙：听灵×2、褐斑×2、锦葵、靛蓝<br>2紫横：猊齿×2</td>
 <td>龙鱼+30%<br>横公鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>龙鱼+横公鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r6" aria-label="组6 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r6">神仙横公鱼（新横）</td>
 <td>产新横公鱼，供组10/11/14/16/20</td>
 </tr>
 <tr>
@@ -504,6 +542,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫龙：听灵×2、褐斑×2、锦葵、靛蓝<br>2紫雷：枯荣、沧驳</td>
 <td>龙鱼+30%<br>雷龙+5%<br>变异+5%<br>融合+5%</td>
 <td>龙鱼+七彩雷龙</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r7" aria-label="组7 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r7">—</td>
 <td>重龙鱼；雷龙副位补2种</td>
 </tr>
 <tr>
@@ -512,6 +552,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫龙：听灵×2、褐斑×2、锦葵、靛蓝<br>2紫灵：潮波、黎浪</td>
 <td>龙鱼+30%<br>灵鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>龙鱼+灵鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r8" aria-label="组8 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r8">—</td>
 <td>重龙鱼；补灵龙配对</td>
 </tr>
 <tr>
@@ -520,6 +562,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>2紫雷：枯荣、沧驳</td>
 <td>石斑鱼+30%<br>雷龙+5%<br>变异+5%<br>融合+5%</td>
 <td>石斑鱼+七彩雷龙</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r9" aria-label="组9 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r9">—</td>
 <td>重石斑；补雷斑配对</td>
 </tr>
 <tr>
@@ -528,6 +572,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>2紫横：猊齿、新横（组6产）</td>
 <td>石斑鱼+30%<br>横公鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>石斑鱼+横公鱼<br>不同横公鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t5-r10" aria-label="组10 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t5-r10">—</td>
 <td>副位两异种横，顺带点亮不同横公鱼</td>
 </tr>
 </tbody>
@@ -537,7 +583,7 @@ table,h2,h3{scroll-margin-top:70px}
 <h3>表E-1B：第31–60天方案（第11–20组 / 炉61–120）</h3>
 <table id="t8">
 <thead>
-<tr><th>组次 · 天数（炉次）</th><th>主+副组型</th><th>8条亲本配置（6主+2副）</th><th>每炉激活增益</th><th>本组覆盖规则</th><th>产出与去向</th></tr>
+<tr><th>组次 · 天数（炉次）</th><th>主+副组型</th><th>8条亲本配置（6主+2副）</th><th>每炉激活增益</th><th>本组覆盖规则</th><th>已实现</th><th>产出</th><th>说明与去向</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -546,6 +592,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斗：嫣红×2、枫华×2、焕尾、黛蓝<br>2紫横：猊齿、新横（组6产）</td>
 <td>斗鱼+30%<br>横公鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>斗鱼+横公鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r1" aria-label="组11 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r1">—</td>
 <td>补斗横；主位混合多种斗鱼</td>
 </tr>
 <tr>
@@ -554,6 +602,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>2紫灵：潮波、黎浪</td>
 <td>石斑鱼+30%<br>灵鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>石斑鱼+灵鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r2" aria-label="组12 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r2">—</td>
 <td>补灵斑配对；重石斑</td>
 </tr>
 <tr>
@@ -562,6 +612,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫雷：枯荣×2、沧驳×2、清水、除噩<br>2紫灵：潮波、黎浪</td>
 <td>雷龙+30%<br>灵鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>七彩雷龙+灵鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r3" aria-label="组13 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r3">—</td>
 <td>补雷灵配对；重雷龙</td>
 </tr>
 <tr>
@@ -570,6 +622,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫灵：潮波×2、黎浪×2、金银、碧玺<br>2紫横：猊齿、新横（组6产）</td>
 <td>灵鱼+30%<br>横公鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>神仙鱼(灵鱼)+横公鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r4" aria-label="组14 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r4">—</td>
 <td>补灵横配对；重灵鱼</td>
 </tr>
 <tr>
@@ -578,6 +632,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>2紫龙：听灵、褐斑</td>
 <td>石斑鱼+30%<br>龙鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>石斑鱼+龙鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r5" aria-label="组15 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r5">—</td>
 <td>补斑龙配对；重石斑</td>
 </tr>
 <tr>
@@ -586,6 +642,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫雷：枯荣×2、沧驳×2、清水、除噩<br>2紫横：猊齿、新横（组6产）</td>
 <td>雷龙+30%<br>横公鱼+5%<br>变异+5%<br>融合+5%</td>
 <td>七彩雷龙+横公鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r6" aria-label="组16 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r6">—</td>
 <td>补雷横配对；重雷龙</td>
 </tr>
 <tr>
@@ -594,6 +652,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斗：嫣红×2、枫华×2、焕尾、黛蓝<br>1白鳇：遮天白鳇<br>1紫灵：潮波灵鱼</td>
 <td>斗鱼+30%<br>（白鳇/灵鱼各1条，无2条档；无6+2）</td>
 <td>斗鱼+鳇鱼<br>灵鱼+鳇鱼<br>（斗鱼+灵鱼已覆盖）</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r7" aria-label="组17 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r7">新白鳇</td>
 <td>以1组换2对鳇系配对；产新白鳇，供组18</td>
 </tr>
 <tr>
@@ -602,6 +662,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫斑：绀珠×2、堇华×2、遨梦、荧裳<br>1金白鳇：遮天白鳇（新个体）<br>1金白鳇：新白鳇（组17产，按规则为金）</td>
 <td>石斑鱼+30%<br>白鳇2：+5%<br>双金同白鳇分支：满足6+2（变异+5%、融合+5%）</td>
 <td>石斑鱼+鳇鱼<br>不同白鳇</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r8" aria-label="组18 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r8">—</td>
 <td>白鳇“不同”专项；两条均为金（野生+变异按规则为金），满足6+2</td>
 </tr>
 <tr>
@@ -610,6 +672,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫雷：枯荣×2、沧驳×2、清水、除噩<br>1金黑鳇：蔽日黑鳇（新个体）<br>1金黑鳇：新黑鳇（组1产，按规则为金）</td>
 <td>雷龙+30%<br>黑鳇2：+5%<br>双金同黑鳇分支：满足6+2（变异+5%、融合+5%）</td>
 <td>七彩雷龙+鳇鱼<br>不同黑鳇</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r9" aria-label="组19 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r9">—</td>
 <td>黑鳇“不同”专项；两条均为金（野生+变异按规则为金），满足6+2</td>
 </tr>
 <tr>
@@ -618,6 +682,8 @@ table,h2,h3{scroll-margin-top:70px}
 <td>6紫横：猊齿×3、新横×3<br>2金鳇：新黑鳇×2（组1/19产；不足时用蔽日黑鳇×2）</td>
 <td>横公鱼+30%<br>黑鳇+5%<br>变异+5%<br>融合+5%</td>
 <td>横公鱼+鳇鱼</td>
+<td class="done"><input type="checkbox" class="done-chk" data-key="t8-r10" aria-label="组20 已实现"></td>
+<td class="out" contenteditable="true" spellcheck="false" data-key="out-t8-r10">—</td>
 <td>收尾横鳇；主位混合野+变异横公鱼</td>
 </tr>
 </tbody>
@@ -741,7 +807,7 @@ table,h2,h3{scroll-margin-top:70px}
 • <b>口径说明：</b>“同品种”按游戏内培育分支计数（如6条任意紫色龙鱼即可点亮“龙鱼培育”与6+2，参考常见演示“6条龙鱼+2条黑鳇”）；若实测按具体鱼种计数，以培育界面“本次培育增益/渔获预览”高亮为准，届时把“6紫”改为同一紫色鱼种重复，只保留对应跨族配对规则。<br><br>
 📌 <b>表C说明：</b>品质按“金/蓝名单，其余紫”标注，石斑鱼行内按“紫4/蓝5”分行；荧裳石斑鱼与表A/B的萤裳为同一鱼种在不同资料中的用字差异，以游戏内文本为准。<br>
 🗺️ <b>表C获取方式：</b>均由表A各钓场可钓鱼种反查汇总，按区域分组列出；《》内鱼种为限量/特殊出现，已单独标注。<br>
-💡 <b>长期方案结论：</b>按12h/炉、每天2炉：<b>30天=10组（60炉）=80条亲本（紫78+金2）</b>，覆盖10个跨族配对与半数“不同”规则；<b>60天=20组（120炉）=160条亲本（紫155+金5）</b>，其中17组纯6+2、3组例外（补对/白黑鳇特化），覆盖21个跨族配对+8条“不同”规则共29条。全程以6+2为主：单炉生长+35%（主+30/副+5）且变异/融合各+5%；蓝鱼只做一次性图鉴/补位，金鳇仅作鳇系引种（白2黑3，周末限量提前囤）。
+💡 <b>长期方案结论：</b>按12h/炉、每天2炉：<b>30天=10组（60炉）=80条亲本（紫78+金2）</b>，覆盖10个跨族配对与半数“不同”规则；<b>60天=20组（120炉）=160条亲本（紫155+金5）</b>，其中17组纯6+2、3组例外（补对/白黑鳇特化），覆盖21个跨族配对+8条“不同”规则共29条。全程以6+2为主：单炉生长+35%（主+30/副+5）且变异/融合各+5%；蓝鱼只做一次性图鉴/补位，金鳇仅作鳇系引种（白2黑3，周末限量提前囤）。表E-1A 首行“实测组”（6紫灵×6种＋猊齿横公鱼×2，6+2）为已落地验证组，产出神仙横公鱼、虹霓横公鱼、金猊横公鱼三种变种；表E-1A/E-1B 的“已实现/产出”列可在页面上直接勾选与填写（保存在本机浏览器）。
 </div>
 
 </div><!-- /#tab2 -->
@@ -889,6 +955,33 @@ document.addEventListener('DOMContentLoaded', function() {
   if(document.readyState==='loading'){
     document.addEventListener('DOMContentLoaded',function(){labelTables();mark();});
   }else{labelTables();mark();}
+  /* 进度追踪：已实现勾选 / 产出填写，保存在本机浏览器 localStorage */
+  var KEY='s2fish.guide.progress.v1', store={done:{},out:{}};
+  try{var raw=localStorage.getItem(KEY); if(raw){var d=JSON.parse(raw); if(d&&d.done) store.done=d.done; if(d&&d.out) store.out=d.out;}}catch(e){}
+  function saveProgress(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+  function initProgress(){
+    var rows=document.querySelectorAll('#t5 tbody tr, #t8 tbody tr');
+    for(var i=0;i<rows.length;i++){
+      (function(tr){
+        var out=tr.querySelector('td.out'), chk=tr.querySelector('input.done-chk');
+        if(out){
+          var ok=out.getAttribute('data-key');
+          if(Object.prototype.hasOwnProperty.call(store.out,ok)) out.textContent=store.out[ok];
+          var onOut=function(){store.out[ok]=out.textContent;saveProgress();};
+          out.addEventListener('input',onOut);
+          out.addEventListener('blur',onOut);
+        }
+        if(chk){
+          var k=chk.getAttribute('data-key');
+          if(Object.prototype.hasOwnProperty.call(store.done,k)) chk.checked=!!store.done[k];
+          chk.addEventListener('change',function(){store.done[k]=chk.checked;saveProgress();});
+          var td=chk.closest('td');
+          if(td) td.addEventListener('click',function(e){ if(e.target===td){chk.checked=!chk.checked;chk.dispatchEvent(new Event('change'));} });
+        }
+      })(rows[i]);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initProgress);}else{initProgress();}
   if(mq.addEventListener){mq.addEventListener('change',mark);}
   else if(mq.addListener){mq.addListener(mark);}
 })();
